@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:3000/api/apod'
+const BASE_URL = 'https://app-nasa-express.vercel.app/api/apod'
 
 export const getAllApod = async (page = 1, limit = 10, searchQuery = '') => {
     let url = `${BASE_URL}?page=${page}&limit=${limit}`;
