@@ -71,15 +71,27 @@ const Home = ({ searchQuery }) => {
 
   return (
     <main className="flex-1 bg-canvas">
-      {/* Hero minimalista — composición tipográfica, sin foto de stock */}
-      <section className="max-w-7xl mx-auto px-6 pt-20 pb-12">
-        <p className="text-xs font-medium tracking-[0.2em] uppercase text-blue-400 mb-3">
-          Astronomy Picture of the Day
-        </p>
-        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-ink max-w-2xl leading-[1.05]">
-          {t('home.title')}
-        </h1>
-        <p className="text-lg text-muted mt-5 max-w-xl">{t('home.subtitle')}</p>
+      {/* Hero — imagen de fondo atenuada que se funde con el canvas */}
+      <section className="relative overflow-hidden">
+        {/* Imagen de fondo como textura, no como protagonista */}
+        <img
+          src="/hero-banner.webp"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        {/* Degradado que funde la imagen con el fondo de la página */}
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent" />
+
+        {/* Texto por encima — misma composición tipográfica */}
+        <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-12">
+          <p className="text-xs font-medium tracking-[0.2em] uppercase text-blue-400 mb-3">
+            Astronomy Picture of the Day
+          </p>
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-ink max-w-2xl leading-[1.05]">
+            {t('home.title')}
+          </h1>
+          <p className="text-lg text-muted mt-5 max-w-xl">{t('home.subtitle')}</p>
+        </div>
       </section>
 
       <section className="max-w-7xl mx-auto px-6 pb-24">
