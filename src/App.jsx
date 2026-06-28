@@ -4,6 +4,7 @@ import Header from './Components/Header/Header';
 import Home from './Pages/Home/Home';
 import Favorites from './Pages/Favorites/Favorites';
 import Details from './Pages/Details/Details';
+import Register from './Pages/Register';
 import Footer from './Components/Footer/Footer';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="/" element={<Home searchQuery={searchQuery} />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/details/:id" element={<Details />} />
+        <Route path="/register" element={<Register />} />
       </Routes>
       <Footer />
     </BrowserRouter>

@@ -1,9 +1,7 @@
-import React from 'react';
-
 const Card = ({ children, className = '', ...props }) => {
   return (
     <div
-      className={`bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col border border-gray-100 ${className}`}
+      className={`bg-surface border border-line rounded-lg overflow-hidden shadow-soft flex flex-col transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-slate-600 ${className}`}
       {...props}
     >
       {children}

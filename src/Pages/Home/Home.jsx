@@ -26,7 +26,7 @@ const Home = ({ searchQuery }) => {
     setLoading(true);
 
     getAllApod(page, 10, searchQuery)
-      .then((responseData, meta ) => {
+      .then((responseData, meta) => {
 
         if (ignore) return; // 2. Si la petición fue cancelada, no hacemos nada
         if (responseData.length === 0) {
@@ -35,7 +35,7 @@ const Home = ({ searchQuery }) => {
           setData((prev) =>
             page === 1 ? responseData : [...prev, ...responseData]
           );
-          if(page >= meta.totalPages){setHasMore(false)}
+          if (page >= meta.totalPages) { setHasMore(false) }
         }
         setLoading(false);
       })
@@ -55,17 +55,14 @@ const Home = ({ searchQuery }) => {
   // Infinite Scroll
   useEffect(() => {
     const handleScroll = () => {
-
       const nearBottom =
         window.innerHeight + window.scrollY >=
         document.body.offsetHeight - 10;
 
-      console.log(loading, nearBottom, hasMore);
       if (nearBottom && !loading && hasMore) {
         setPage((prev) => prev + 1);
       }
     };
-
 
     window.addEventListener("scroll", handleScroll);
 
@@ -73,64 +70,51 @@ const Home = ({ searchQuery }) => {
   }, [loading, hasMore]);
 
   return (
-    <main className="w-full p-6 min-h-screen bg-slate-950">
-      {/* Hero Section */}
-      <section
-        className="relative w-full h-96 flex items-center justify-center"
-        style={{ backgroundImage: `url(https://futuroelectrico.com/wp-content/uploads/2020/06/Exploracion-Espacial.jpg)`, backgroundAttachment: 'fixed', backgroundSize: 'cover', backgroundPosition: 'center' }}
-      >
-        {/* Overlay oscuro para que el texto se lea bien */}
-        <div className="absolute inset-0 bg-black/60" />
+    <main className="flex-1 bg-canvas">
+      {/* Hero minimalista — composición tipográfica, sin foto de stock */}
+      <section className="max-w-7xl mx-auto px-6 pt-20 pb-12">
+        <p className="text-xs font-medium tracking-[0.2em] uppercase text-blue-400 mb-3">
+          Astronomy Picture of the Day
+        </p>
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-ink max-w-2xl leading-[1.05]">
+          {t('home.title')}
+        </h1>
+        <p className="text-lg text-muted mt-5 max-w-xl">{t('home.subtitle')}</p>
+      </section>
 
-        {/* Texto encima */}
-        <div className="relative z-10 text-center text-white px-4">
-          <h1 className="text-5xl font-bold mb-4">{t('home.title')}</h1>
-          <p className="text-xl text-gray-300">{t('home.subtitle')}</p>
+      <section className="max-w-7xl mx-auto px-6 pb-24">
+        {loading && <p className="text-muted">{t('home.loading')}</p>}
+
+        {!loading && data.length === 0 && (
+          <p className="text-muted text-center mt-10">{t('home.noResults')}</p>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {data.map((item, index) => (
+            <Link to={`/details/${item.id}`} key={item.id}>
+              <Card key={item.id || index}>
+                <div className="relative">
+                  <img
+                    src={item.hdurl || item.url}
+                    alt={item.title}
+                    className="w-full h-48 object-cover"
+                  />
+                  <div className="absolute top-2 right-2">
+                    <FavoriteButton item={item} />
+                  </div>
+                </div>
+
+                <div className="p-4">
+                  <h2 className="text-ink font-medium text-base line-clamp-1">
+                    {item.title}
+                  </h2>
+                  <p className="text-muted text-sm mt-1">{item.date}</p>
+                </div>
+              </Card>
+            </Link>
+          ))}
         </div>
       </section>
-      {loading && (
-        <p className="text-gray-400">{t('home.loading')}</p>
-      )}
-
-      {!loading && data.length === 0 && (
-        <p className="text-gray-400 text-lg mt-10 text-center">
-          {t('home.noResults')}
-        </p>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        {data.map((item, index) => (
-          <Link to={`/details/${item.id}`} key={item.id}>
-
-            <Card
-              key={item.id || index}
-              className="bg-white hover:scale-105 transition-transform duration-300 border-gray-200"
-            >
-              <div className="relative">
-                <img
-                  src={item.hdurl || item.url}
-                  alt={item.title}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="absolute top-2 right-2">
-                  <FavoriteButton item={item} />
-                </div>
-              </div>
-
-              <div className="p-4">
-                <h2 className="!text-black font-semibold text-lg">
-                  {item.title}
-                </h2>
-
-                <p className="!text-gray-600 text-sm mt-1">
-                  {item.date}
-                </p>
-              </div>
-            </Card>
-          </Link>
-        ))}
-      </div>
     </main>
   );
 };

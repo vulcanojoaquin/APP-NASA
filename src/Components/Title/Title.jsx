@@ -1,6 +1,6 @@
 function Title({ texto }) {
   return (
-    <h2 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-500 drop-shadow-sm mb-6">
+    <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-ink mb-6">
       {texto}
     </h2>
   );

@@ -23,46 +23,43 @@ const Details = () => {
                 setItem(data);
             }
             setLoading(false)
-            console.log(notFound, data);
-
         })
     }, [id]);
 
-
-    if (loading) return <p className="text-white">{t('details.loading')}</p>;
+    if (loading) return <p className="max-w-7xl mx-auto px-6 py-10 text-muted">{t('details.loading')}</p>;
     if (notFound) return <Error404 />
 
     return (
-        <main className="p-6 min-h-screen bg-slate-950 text-white">
-            <Link to="/" className="text-blue-400 hover:text-blue-300 mb-6 inline-block">
-                {t('details.back')}
-            </Link>
+        <main className="flex-1 bg-canvas">
+            <div className="max-w-7xl mx-auto px-6 py-10">
+                <Link to="/" className="text-blue-400 hover:text-blue-300 text-sm inline-block mb-8">
+                    {t('details.back')}
+                </Link>
 
-            {/* Layout flex: imagen izquierda, texto derecha */}
-            <div className="flex flex-col md:flex-row gap-8 mt-4">
+                {/* Layout: imagen izquierda, texto derecha */}
+                <div className="flex flex-col md:flex-row gap-10">
 
-                {/* Imagen izquierda */}
-                <div className="md:w-1/2">
-                    <img
-                        src={item.hdurl}
-                        alt={item.title}
-                        className="w-full h-auto rounded-lg object-cover"
-                    />
-                </div>
-
-                {/* Texto derecha */}
-                <div className="md:w-1/2 flex flex-col gap-4">
-                    <div className="flex justify-between items-center">
-                        <h1 className="text-3xl font-bold">{item.title}</h1>
-                        <FavoriteButton item={item} />
+                    <div className="md:w-1/2">
+                        <img
+                            src={item.hdurl}
+                            alt={item.title}
+                            className="w-full h-auto rounded-lg border border-line object-cover"
+                        />
                     </div>
-                    <p className="text-blue-400 text-sm">{item.date}</p>
-                    <p className="text-gray-300 leading-relaxed">{item.explanation}</p>
-                    {item.copyright && (
-                        <p className="text-gray-500 text-sm mt-auto">© {item.copyright}</p>
-                    )}
-                </div>
 
+                    <div className="md:w-1/2 flex flex-col gap-4">
+                        <div className="flex justify-between items-start gap-4">
+                            <h1 className="text-3xl font-semibold tracking-tight text-ink">{item.title}</h1>
+                            <FavoriteButton item={item} />
+                        </div>
+                        <p className="text-blue-400 text-sm">{item.date}</p>
+                        <p className="text-muted leading-relaxed">{item.explanation}</p>
+                        {item.copyright && (
+                            <p className="text-faint text-sm mt-auto">© {item.copyright}</p>
+                        )}
+                    </div>
+
+                </div>
             </div>
         </main>
     );

@@ -1,11 +1,11 @@
-function Input({ type = "text", placeholder, value, onChange, className = "" }) {
+// Input reutilizable y "form-ready": reenvía cualquier prop nativa
+// (name, id, autoComplete, aria-*, required, etc.) vía {...props}.
+function Input({ type = 'text', className = '', ...props }) {
   return (
     <input
       type={type}
-      placeholder={placeholder}
-      value={value}
-      onChange={onChange}
-      className={`w-full px-4 py-2.5 bg-slate-800/50 border border-slate-600 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-inner ${className}`}
+      className={`w-full px-4 py-2.5 bg-surface border border-line rounded-md text-ink placeholder:text-faint focus:outline-none focus:border-blue-500 transition-colors ${className}`}
+      {...props}
     />
   );
 }
