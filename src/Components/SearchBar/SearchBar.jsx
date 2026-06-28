@@ -1,14 +1,12 @@
-import React from 'react';
 import Input from '../Input/Input';
 
 const SearchBar = ({ value, onChange, placeholder = 'Buscar...' }) => {
   return (
     <div className="relative flex items-center w-full max-w-md">
-      {/* Ícono lupa */}
-      <span className="absolute left-3 text-gray-400 pointer-events-none">
+      <span className="absolute left-3 text-faint pointer-events-none">
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-5 w-5"
+          className="h-4 w-4"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -27,7 +25,7 @@ const SearchBar = ({ value, onChange, placeholder = 'Buscar...' }) => {
         value={value}
         onChange={onChange}
         placeholder={placeholder}
-        className="pl-10 bg-white/10 border-white/20 text-white placeholder-gray-400 focus:ring-blue-400 focus:border-transparent"
+        className="pl-10"
       />
     </div>
   );
