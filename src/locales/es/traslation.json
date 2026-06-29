@@ -7,7 +7,10 @@
     },
     "header": {
         "searchPlaceholder": "Buscar imagen NASA...",
-        "favorites": "Favoritos"
+        "favorites": "Favoritos",
+        "login": "Iniciar sesión",
+        "register": "Registrarse",
+        "logout": "Cerrar sesión"
     },
     "details": {
         "loading": "Cargando...",
@@ -16,7 +19,8 @@
     "favorites": {
         "title": " Mis Favoritos",
         "empty": "No tenés favoritos aún.",
-        "goHome": "Volver al inicio para agregar algunos"
+        "goHome": "Volver al inicio para agregar algunos",
+        "loginRequired": "Iniciá sesión para ver tus favoritos."
     },
     "error404": {
         "title": "Oops! Página no encontrada",
@@ -25,10 +29,45 @@
     },
     "favoriteButton": {
         "add": "Agregar a favoritos",
-        "remove": "Quitar de favoritos"
+        "remove": "Quitar de favoritos",
+        "error": "No se pudo actualizar el favorito"
     },
     "footer": {
         "title": "NASA App PWA",
         "subtitle": "Explorando el universo todos los días"
+    },
+    "auth": {
+        "register": {
+            "title": "Crear cuenta",
+            "subtitle": "Unite para guardar tus imágenes favoritas",
+            "submit": "Registrarme",
+            "submitting": "Creando cuenta...",
+            "haveAccount": "¿Ya tenés cuenta?",
+            "goLogin": "Iniciá sesión"
+        },
+        "login": {
+            "title": "Iniciar sesión",
+            "subtitle": "Accedé para gestionar tus favoritos",
+            "submit": "Iniciar sesión",
+            "submitting": "Ingresando...",
+            "noAccount": "¿No tenés cuenta?",
+            "goRegister": "Registrate",
+            "success": "Cuenta creada con éxito. Iniciá sesión."
+        },
+        "fields": {
+            "name": "Nombre",
+            "namePlaceholder": "Tu nombre",
+            "email": "Email",
+            "emailPlaceholder": "tu@email.com",
+            "password": "Contraseña",
+            "passwordPlaceholderRegister": "Mínimo 8 caracteres",
+            "passwordPlaceholderLogin": "Tu contraseña"
+        },
+        "errors": {
+            "nameRequired": "El nombre es obligatorio",
+            "emailInvalid": "Email inválido",
+            "passwordMin": "La contraseña debe tener al menos 8 caracteres",
+            "passwordRequired": "La contraseña es obligatoria"
+        }
     }
 }

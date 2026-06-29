@@ -1,9 +1,13 @@
-const BASE_URL = 'https://app-nasa-express.vercel.app/api/apod'
+import { API_BASE } from './apiConfig';
+
+const BASE_URL = `${API_BASE}/apod`;
 
 export const getAllApod = async (page = 1, limit = 10, searchQuery = '') => {
     let url = `${BASE_URL}?page=${page}&limit=${limit}`;
     if (searchQuery) {
-        url += `&title=${searchQuery}`;
+        // encodeURIComponent: evita romper la URL (o inyectar params) si el término
+        // de búsqueda trae espacios, & o #.
+        url += `&title=${encodeURIComponent(searchQuery)}`;
     }
 
     const response = await fetch(url);
