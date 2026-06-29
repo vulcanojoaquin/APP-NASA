@@ -1,4 +1,6 @@
-const API_AUTH = 'https://app-nasa-express.vercel.app/api/auth';
+import { API_BASE } from './apiConfig';
+
+const API_AUTH = `${API_BASE}/auth`;
 
 const request = async (path, { method = 'GET', token, body } = {}) => {
   const headers = {};
@@ -12,8 +14,9 @@ const request = async (path, { method = 'GET', token, body } = {}) => {
   });
 
   if (!res.ok) {
+    // El backend devuelve los errores con la clave `error` (ej: { error: "Credenciales inválidas" }).
     const data = await res.json().catch(() => ({}));
-    throw new Error(data.message || 'Error de autenticación');
+    throw new Error(data.error || data.message || 'Error de autenticación');
   }
 
   return res.json();

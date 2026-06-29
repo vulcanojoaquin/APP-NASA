@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { getMe } from '../services/authService';
 
 // Contexto global de autenticación.
 // Expone: user, token, loading, login(), logout() a toda la app.
@@ -6,9 +7,6 @@ const AuthContext = createContext(null);
 
 // Clave de localStorage
 const TOKEN_KEY = 'nasa_app_token';
-
-// Base de la API de auth.
-const API_AUTH = 'https://app-nasa-express.vercel.app/api/auth';
 
 export const AuthProvider = ({ children }) => {
   // token: se inicializa de forma "lazy" leyendo localStorage una sola vez al montar.
@@ -26,13 +24,9 @@ export const AuthProvider = ({ children }) => {
     // Sin token => no hay sesión que hidratar (loading ya es false).
     if (!storedToken) return;
 
-    fetch(`${API_AUTH}/me`, {
-      headers: { Authorization: `Bearer ${storedToken}` },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('Token inválido o expirado');
-        return res.json();
-      })
+    // Recuperamos el usuario desde el backend reutilizando el service
+    // (getMe ya manda el header Bearer y lanza Error si el token no sirve).
+    getMe(storedToken)
       .then((data) => setUser(data))
       .catch(() => {
         // Token vencido/manipulado: limpiamos todo para no dejar la sesión inconsistente.

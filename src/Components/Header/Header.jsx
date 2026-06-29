@@ -1,11 +1,15 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import LogoLink from '../LogoLink/LogoLink';
 import SearchBar from '../SearchBar/SearchBar';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../context/AuthContext';
+import { logout as logoutRequest } from '../../services/authService';
 
 const Header = ({ onSearch, searchValue }) => {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const { user, token, logout } = useAuth();
   const [lang, setLang] = useState(() => localStorage.getItem('lang') || 'es');
 
   const handleLangChange = (e) => {
@@ -13,6 +17,18 @@ const Header = ({ onSearch, searchValue }) => {
     setLang(selected);
     localStorage.setItem('lang', selected);
     i18n.changeLanguage(selected);
+  };
+
+  const handleLogout = async () => {
+    try {
+      // Avisamos al backend (best-effort). Si falla, igual cerramos sesión localmente.
+      await logoutRequest(token);
+    } catch {
+      // Ignoramos el error: el logout real es del lado cliente (borrar el token).
+    } finally {
+      logout();        // limpia estado del contexto + localStorage
+      navigate('/');   // redirige al home
+    }
   };
 
   return (
@@ -57,6 +73,34 @@ const Header = ({ onSearch, searchValue }) => {
             </svg>
             {t('header.favorites')}
           </Link>
+
+          {/* Auth: logueado muestra nombre + cerrar sesión; deslogueado muestra login/registro */}
+          {user ? (
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted hidden sm:inline">{user.name}</span>
+              <button
+                onClick={handleLogout}
+                className="inline-flex items-center px-3 py-2 rounded-md border border-line text-muted hover:text-ink hover:border-slate-600 transition-colors text-sm"
+              >
+                {t('header.logout')}
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/login"
+                className="px-3 py-2 rounded-md text-muted hover:text-ink transition-colors text-sm"
+              >
+                {t('header.login')}
+              </Link>
+              <Link
+                to="/register"
+                className="inline-flex items-center px-3 py-2 rounded-md bg-blue-600 text-white hover:bg-blue-700 transition-colors text-sm"
+              >
+                {t('header.register')}
+              </Link>
+            </div>
+          )}
 
         </div>
       </div>
