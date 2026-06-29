@@ -4,6 +4,7 @@ import { getAllApod } from "../../services/apodService";
 import Card from '../../Components/Card/Card';
 import { Link } from 'react-router-dom';
 import FavoriteButton from '../../Components/FavoriteButton/FavoriteButton';
+import FeaturedApod from '../../components/FeaturedApod/FeaturedApod';
 
 const Home = ({ searchQuery }) => {
   const { t } = useTranslation();
@@ -93,6 +94,8 @@ const Home = ({ searchQuery }) => {
           <p className="text-lg text-muted mt-5 max-w-xl">{t('home.subtitle')}</p>
         </div>
       </section>
+
+      <FeaturedApod />
 
       <section className="max-w-7xl mx-auto px-6 pb-24">
         {loading && <p className="text-muted">{t('home.loading')}</p>}
