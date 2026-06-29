@@ -23,6 +23,11 @@ export const getAllApod = async (page = 1, limit = 10, searchQuery = '') => {
     };
 };
 
+export const getLatestApod = async () => {
+    const { data } = await getAllApod(1, 1);
+    return data[0] ?? null;
+};
+
 export const getApodById = async (id) => {
     const response = await fetch(`${BASE_URL}/${id}`);
     if (!response.ok){
