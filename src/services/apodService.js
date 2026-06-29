@@ -13,11 +13,14 @@ export const getAllApod = async (page = 1, limit = 10, searchQuery = '') => {
     const response = await fetch(url);
     
     if (!response.ok) {
-        return [];
+        return { data: [], totalPages: 1 };
     }
     
     const json = await response.json();
-    return json.data;
+    return {
+        data: json.data ?? [],
+        totalPages: json.meta?.totalPages ?? 1,
+    };
 };
 
 export const getApodById = async (id) => {

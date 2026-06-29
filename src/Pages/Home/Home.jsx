@@ -26,7 +26,7 @@ const Home = ({ searchQuery }) => {
     setLoading(true);
 
     getAllApod(page, 10, searchQuery)
-      .then((responseData, meta) => {
+      .then(({ data: responseData, totalPages }) => {
 
         if (ignore) return; // 2. Si la petición fue cancelada, no hacemos nada
         if (responseData.length === 0) {
@@ -35,7 +35,7 @@ const Home = ({ searchQuery }) => {
           setData((prev) =>
             page === 1 ? responseData : [...prev, ...responseData]
           );
-          if (page >= meta.totalPages) { setHasMore(false) }
+          if (page >= totalPages) { setHasMore(false); }
         }
         setLoading(false);
       })
