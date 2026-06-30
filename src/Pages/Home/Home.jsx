@@ -4,7 +4,7 @@ import { getAllApod } from "../../services/apodService";
 import Card from '../../Components/Card/Card';
 import { Link } from 'react-router-dom';
 import FavoriteButton from '../../Components/FavoriteButton/FavoriteButton';
-import FeaturedApod from '../../components/FeaturedApod/FeaturedApod';
+import FeaturedApod from '../../Components/FeaturedApod/FeaturedApod';
 
 const Home = ({ searchQuery }) => {
   const { t } = useTranslation();
